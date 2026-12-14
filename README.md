@@ -4,7 +4,7 @@
 
 ## English
 
-This repo reads public 1688 data with Python or curl. You can search wholesale products by keyword and read a product's details, tiered prices, and buyer reviews. You need one EveryInfra API key. You do not need a 1688 account or cookie. The same API also works as an MCP tool in Claude and Cursor. Billing is per call: these 3 capabilities cost $2.44 to $5.56 per 1,000 calls. Failed calls and empty results are not charged. The EveryInfra 1688 API has 4 capabilities, all listed on the platform page: <https://everyinfra.com/en/alibaba1688-api?utm_source=github&utm_medium=example_repo&utm_campaign=alibaba1688-api>
+This repo reads public 1688 data with Python or curl. You can search wholesale products by keyword and read a product's details, tiered prices, and buyer reviews. You need one EveryInfra API key. You do not need a 1688 account or cookie. The same API also works as an MCP tool in Claude and Cursor. Billing is per call: these 3 capabilities cost $2.44 to $5.56 per 1,000 calls. Failed calls and empty results are not charged. The EveryInfra 1688 API has 4 capabilities, all listed on the platform page: <https://everyinfra.com/en/alibaba1688-api?utm_source=github&utm_medium=example_repo&utm_campaign=alibaba1688-api&utm_content=en_intro>
 
 ### Quick start
 
@@ -21,7 +21,7 @@ python main.py reviews "<product url>" --out reviews.csv
 - For `product` and `reviews`, pass a detail.1688.com product link or a numeric offerId; use the `url` from a `search` result. Shop pages and search pages are rejected.
 - If a product has been taken down, `product` returns an empty result and is not charged.
 - Without `--out`, the command prints the first 3 rows as JSON. With `--out`, it saves a .csv or .json file. The CSV has a BOM, so Excel opens it without garbled text.
-- Register at everyinfra.com, then create the API key in the console. Steps: <https://everyinfra.com/en/docs?utm_source=github&utm_medium=example_repo&utm_campaign=alibaba1688-api#quickstart>
+- Register at everyinfra.com, then create the API key in the console. Steps: <https://everyinfra.com/en/docs?utm_source=github&utm_medium=example_repo&utm_campaign=alibaba1688-api&utm_content=en_quickstart#quickstart>
 
 ### curl
 
@@ -59,7 +59,7 @@ Cursor and other clients that read `mcp.json` ([examples/mcp.json](examples/mcp.
 }
 ```
 
-Custom connectors in Claude on the web and desktop, and ChatGPT, accept only a URL. Enter <https://api.everyinfra.com/mcp/all>, sign in to EveryInfra when asked, and allow access. You do not need to enter a key. Full steps: <https://everyinfra.com/en/mcp-server?utm_source=github&utm_medium=example_repo&utm_campaign=alibaba1688-api>
+Custom connectors in Claude on the web and desktop, and ChatGPT, accept only a URL. Enter <https://api.everyinfra.com/mcp/all>, sign in to EveryInfra when asked, and allow access. You do not need to enter a key. Full steps: <https://everyinfra.com/en/mcp-server?utm_source=github&utm_medium=example_repo&utm_campaign=alibaba1688-api&utm_content=en_mcp>
 
 ### Price
 
@@ -72,8 +72,8 @@ Custom connectors in Claude on the web and desktop, and ChatGPT, accept only a U
 - Billing is per call, about $0.0024 to $0.0056 each. Failed calls, empty results, parameter errors, and authentication failures are not charged.
 - `search` is billed by the rows you ask for: every 20 rows count as one call, and blocks that come back with no rows are not charged.
 - Each page fetched with `--pages` counts as one call.
-- A new account gets a $1 trial allowance, valid for 24 hours. No credit card is needed. How to claim it: <https://everyinfra.com/en/pricing?utm_source=github&utm_medium=example_repo&utm_campaign=alibaba1688-api>
-- Prices for the 1 other 1688 capability are on the platform page: <https://everyinfra.com/en/alibaba1688-api?utm_source=github&utm_medium=example_repo&utm_campaign=alibaba1688-api>
+- A new account gets a $1 trial allowance, valid for 24 hours. No credit card is needed. How to claim it: <https://everyinfra.com/en/pricing?utm_source=github&utm_medium=example_repo&utm_campaign=alibaba1688-api&utm_content=en_pricing>
+- Prices for the 1 other 1688 capability are on the platform page: <https://everyinfra.com/en/alibaba1688-api?utm_source=github&utm_medium=example_repo&utm_campaign=alibaba1688-api&utm_content=en_pricing>
 
 ### Fields
 
@@ -109,7 +109,7 @@ These are the fields that the 3 capabilities returned in our test. Each meaning 
 | `unit` | Pricing unit (piece, item, carton and so on); in reviews, the unit of the quantity bought, as 1688 writes it in Chinese. |
 | `price_tiers` | Tiered prices: the unit price falls as the order quantity rises. |
 
-All parameters and fields: <https://everyinfra.com/en/alibaba1688-api/search?utm_source=github&utm_medium=example_repo&utm_campaign=alibaba1688-api>
+All parameters and fields: <https://everyinfra.com/en/alibaba1688-api/search?utm_source=github&utm_medium=example_repo&utm_campaign=alibaba1688-api&utm_content=en_fields_search>
 
 #### `product_detail` (product details)
 
@@ -139,7 +139,7 @@ All parameters and fields: <https://everyinfra.com/en/alibaba1688-api/search?utm
 | `shipping` | Logistics (only sub-keys that have a value): carrier (common courier), logistics_text (logistics description, as shown on the page), dispatch_hours / dispatch_text (estimated dispatch time and description), delivery_days / delivery_hours (estimated delivery time), fee (shipping fee, in yuan), is_free_shipping (whether shipping is free), ship_from (place of dispatch), ship_from_code (administrative division code of the place of dispatch) and fee_note (shipping fee note). |
 | `platform` | Source platform identifier, the same as platform in the request (for example xiaohongshu, tiktok). |
 
-All parameters and fields: <https://everyinfra.com/en/alibaba1688-api/product_detail?utm_source=github&utm_medium=example_repo&utm_campaign=alibaba1688-api>
+All parameters and fields: <https://everyinfra.com/en/alibaba1688-api/product_detail?utm_source=github&utm_medium=example_repo&utm_campaign=alibaba1688-api&utm_content=en_fields_product_detail>
 
 #### `reviews` (reviews)
 
@@ -158,7 +158,7 @@ All parameters and fields: <https://everyinfra.com/en/alibaba1688-api/product_de
 | `next_page_token` | Page token (reviews): pass it back unchanged as page_token, with the other parameters the same, to fetch the next page; valid for 24 hours and only for the same product. |
 | `rating_scale` | Maximum of rating in the same row: 5 for five-star scales, 10 for ten-point scales. |
 
-All parameters and fields: <https://everyinfra.com/en/alibaba1688-api/reviews?utm_source=github&utm_medium=example_repo&utm_campaign=alibaba1688-api>
+All parameters and fields: <https://everyinfra.com/en/alibaba1688-api/reviews?utm_source=github&utm_medium=example_repo&utm_campaign=alibaba1688-api&utm_content=en_fields_reviews>
 
 ### FAQ
 
@@ -168,11 +168,11 @@ No. Send the `Authorization: Bearer` header with your API key. The request body 
 
 **How much does it cost? Are failed calls charged? Is there a free allowance?**
 
-Billing is per call, from $2.44 per 1,000 calls. Failed calls, empty results, parameter errors, and authentication failures are not charged. A new account gets a $1 trial allowance, valid for 24 hours. No credit card is needed. How to claim it: <https://everyinfra.com/en/pricing?utm_source=github&utm_medium=example_repo&utm_campaign=alibaba1688-api>
+Billing is per call, from $2.44 per 1,000 calls. Failed calls, empty results, parameter errors, and authentication failures are not charged. A new account gets a $1 trial allowance, valid for 24 hours. No credit card is needed. How to claim it: <https://everyinfra.com/en/pricing?utm_source=github&utm_medium=example_repo&utm_campaign=alibaba1688-api&utm_content=en_faq>
 
 **Can I connect the 1688 API to Claude or Cursor?**
 
-Yes. The remote MCP URL is <https://api.everyinfra.com/mcp>. Add the `Authorization: Bearer` header with your API key. You install no local program. Setup for Claude, Cursor, ChatGPT, and Claude Code: <https://everyinfra.com/en/mcp-server?utm_source=github&utm_medium=example_repo&utm_campaign=alibaba1688-api>.
+Yes. The remote MCP URL is <https://api.everyinfra.com/mcp>. Add the `Authorization: Bearer` header with your API key. You install no local program. Setup for Claude, Cursor, ChatGPT, and Claude Code: <https://everyinfra.com/en/mcp-server?utm_source=github&utm_medium=example_repo&utm_campaign=alibaba1688-api&utm_content=en_faq>.
 
 **What legal points apply when I use 1688 data?**
 
@@ -187,7 +187,7 @@ The EveryInfra 1688 API has 4 capabilities:
 - in-platform product image search
 - reviews
 
-Parameters and return fields for each capability are on the platform page: <https://everyinfra.com/en/alibaba1688-api?utm_source=github&utm_medium=example_repo&utm_campaign=alibaba1688-api>
+Parameters and return fields for each capability are on the platform page: <https://everyinfra.com/en/alibaba1688-api?utm_source=github&utm_medium=example_repo&utm_campaign=alibaba1688-api&utm_content=en_faq>
 
 ### Tested
 
@@ -201,7 +201,7 @@ Before release, we ran the 3 commands in Quick start against the live API with t
 
 ## 中文
 
-本仓库用 Python 或 curl 读 1688 公开数据：按关键词搜批发商品，读商品详情、阶梯价和买家评价。只需一把 EveryInfra API Key，不用 1688 账号和 Cookie，也能作为 MCP 工具接进 Claude、Cursor。按调用次数计费，这 3 个能力每千次 $2.44 到 $5.56，失败和空结果不收费。1688 共 4 个能力：<https://everyinfra.com/alibaba1688-api?utm_source=github&utm_medium=example_repo&utm_campaign=alibaba1688-api>
+本仓库用 Python 或 curl 读 1688 公开数据：按关键词搜批发商品，读商品详情、阶梯价和买家评价。只需一把 EveryInfra API Key，不用 1688 账号和 Cookie，也能作为 MCP 工具接进 Claude、Cursor。按调用次数计费，这 3 个能力每千次 $2.44 到 $5.56，失败和空结果不收费。1688 共 4 个能力：<https://everyinfra.com/alibaba1688-api?utm_source=github&utm_medium=example_repo&utm_campaign=alibaba1688-api&utm_content=zh_intro>
 
 ### 快速开始
 
@@ -218,7 +218,7 @@ python main.py reviews "<商品链接>" --out reviews.csv
 - `product` 和 `reviews` 传 detail.1688.com 商品链接或纯数字 offerId，用 `search` 结果里的 `url`；店铺首页和搜索页会被拒。
 - 商品已下架时 `product` 返回空结果、不扣费。
 - 不加 `--out` 时打印前 3 条 JSON；加 `--out` 存成 .csv 或 .json。CSV 带 BOM，Excel 直接打开不乱码。
-- API Key 在 everyinfra.com 注册后到控制台创建，步骤见 <https://everyinfra.com/docs?utm_source=github&utm_medium=example_repo&utm_campaign=alibaba1688-api#quickstart>
+- API Key 在 everyinfra.com 注册后到控制台创建，步骤见 <https://everyinfra.com/docs?utm_source=github&utm_medium=example_repo&utm_campaign=alibaba1688-api&utm_content=zh_quickstart#quickstart>
 
 ### 用 curl 调
 
@@ -256,7 +256,7 @@ Cursor 等读 `mcp.json` 的客户端（[examples/mcp.json](examples/mcp.json)�
 }
 ```
 
-Claude 网页版和桌面版的自定义连接器、ChatGPT 只能填网址：填 <https://api.everyinfra.com/mcp/all>，连接时登录 EveryInfra 并允许，不用填 Key。完整步骤见 <https://everyinfra.com/mcp-server?utm_source=github&utm_medium=example_repo&utm_campaign=alibaba1688-api>
+Claude 网页版和桌面版的自定义连接器、ChatGPT 只能填网址：填 <https://api.everyinfra.com/mcp/all>，连接时登录 EveryInfra 并允许，不用填 Key。完整步骤见 <https://everyinfra.com/mcp-server?utm_source=github&utm_medium=example_repo&utm_campaign=alibaba1688-api&utm_content=zh_mcp>
 
 ### 价格
 
@@ -269,8 +269,8 @@ Claude 网页版和桌面版的自定义连接器、ChatGPT 只能填网址：�
 - 按调用次数计费，每次约 $0.0024 到 $0.0056；失败、空结果、参数错误和鉴权失败都不收费。
 - `search` 按要的条数计费，每 20 条算一次调用，没返回数据的部分不收费。
 - `--pages` 翻的每一页算一次调用。
-- 新账号有 $1 试用额度，24 小时内有效，不用信用卡，领取方式见 <https://everyinfra.com/pricing?utm_source=github&utm_medium=example_repo&utm_campaign=alibaba1688-api>
-- 1688 其他 1 个能力的单价见平台页 <https://everyinfra.com/alibaba1688-api?utm_source=github&utm_medium=example_repo&utm_campaign=alibaba1688-api>
+- 新账号有 $1 试用额度，24 小时内有效，不用信用卡，领取方式见 <https://everyinfra.com/pricing?utm_source=github&utm_medium=example_repo&utm_campaign=alibaba1688-api&utm_content=zh_pricing>
+- 1688 其他 1 个能力的单价见平台页 <https://everyinfra.com/alibaba1688-api?utm_source=github&utm_medium=example_repo&utm_campaign=alibaba1688-api&utm_content=zh_pricing>
 
 ### 返回字段
 
@@ -306,7 +306,7 @@ Claude 网页版和桌面版的自定义连接器、ChatGPT 只能填网址：�
 | `unit` | 计价单位（个/件/箱）；reviews 里是这条评价买的数量 quantity 的单位。 |
 | `price_tiers` | 阶梯价（买得越多单价越低）：[{min_quantity, max_quantity, price}]，max_quantity 是该档上限（最后一档没有）。 |
 
-完整参数和字段：<https://everyinfra.com/alibaba1688-api/search?utm_source=github&utm_medium=example_repo&utm_campaign=alibaba1688-api>
+完整参数和字段：<https://everyinfra.com/alibaba1688-api/search?utm_source=github&utm_medium=example_repo&utm_campaign=alibaba1688-api&utm_content=zh_fields_search>
 
 #### `product_detail`（商品详情）
 
@@ -336,7 +336,7 @@ Claude 网页版和桌面版的自定义连接器、ChatGPT 只能填网址：�
 | `shipping` | 物流（只含有值的子键）：carrier（常用快递）、logistics_text（物流说明原文）、dispatch_hours / dispatch_text（预计发货时长与说明）、delivery_days / delivery_hours（预计送达时长）、fee（运费，元）、is_free_shipping（是否包邮）、ship_from（发货地）、ship_from_code（发货地行政区划代码）、fee_note（运费说明）。 |
 | `platform` | 数据来源平台标识，与请求里的 platform 一致（如 xiaohongshu、tiktok）。 |
 
-完整参数和字段：<https://everyinfra.com/alibaba1688-api/product_detail?utm_source=github&utm_medium=example_repo&utm_campaign=alibaba1688-api>
+完整参数和字段：<https://everyinfra.com/alibaba1688-api/product_detail?utm_source=github&utm_medium=example_repo&utm_campaign=alibaba1688-api&utm_content=zh_fields_product_detail>
 
 #### `reviews`（评价）
 
@@ -355,7 +355,7 @@ Claude 网页版和桌面版的自定义连接器、ChatGPT 只能填网址：�
 | `next_page_token` | 翻页令牌（reviews）：作为下一次请求的 page_token 原样传回取下一页（其余参数不变，24 小时内有效，只能用于同一个商品）；同一页每行的值相同，响应顶层也有同一个 next_page_token。 |
 | `rating_scale` | 上一列 `rating` 的满分。 |
 
-完整参数和字段：<https://everyinfra.com/alibaba1688-api/reviews?utm_source=github&utm_medium=example_repo&utm_campaign=alibaba1688-api>
+完整参数和字段：<https://everyinfra.com/alibaba1688-api/reviews?utm_source=github&utm_medium=example_repo&utm_campaign=alibaba1688-api&utm_content=zh_fields_reviews>
 
 ### 常见问题
 
@@ -365,11 +365,11 @@ Claude 网页版和桌面版的自定义连接器、ChatGPT 只能填网址：�
 
 **怎么收费？失败了收不收钱？有免费额度吗？**
 
-按调用次数计费，每千次 $2.44 起。失败、空结果、参数错误和鉴权失败都不收费。新账号有 $1 试用额度，24 小时内有效，不用信用卡，领取方式见定价页 <https://everyinfra.com/pricing?utm_source=github&utm_medium=example_repo&utm_campaign=alibaba1688-api>
+按调用次数计费，每千次 $2.44 起。失败、空结果、参数错误和鉴权失败都不收费。新账号有 $1 试用额度，24 小时内有效，不用信用卡，领取方式见定价页 <https://everyinfra.com/pricing?utm_source=github&utm_medium=example_repo&utm_campaign=alibaba1688-api&utm_content=zh_faq>
 
 **能把 1688 接口接进 Claude、Cursor 吗？**
 
-能，远程 MCP 地址是 <https://api.everyinfra.com/mcp>，请求头加 `Authorization: Bearer` 和 API Key，不用装本地程序。Claude、Cursor、ChatGPT、Claude Code 配置见 <https://everyinfra.com/mcp-server?utm_source=github&utm_medium=example_repo&utm_campaign=alibaba1688-api>。
+能，远程 MCP 地址是 <https://api.everyinfra.com/mcp>，请求头加 `Authorization: Bearer` 和 API Key，不用装本地程序。Claude、Cursor、ChatGPT、Claude Code 配置见 <https://everyinfra.com/mcp-server?utm_source=github&utm_medium=example_repo&utm_campaign=alibaba1688-api&utm_content=zh_faq>。
 
 **用 1688 数据要注意哪些合规问题？**
 
@@ -377,7 +377,7 @@ EveryInfra 服务条款要求你自行确保数据用法符合适用法律和相
 
 **可以拿到 1688 的哪些数据？**
 
-1688 有 4 个能力：关键词搜索、商品详情、平台内商品图搜、评价。每个能力的参数和返回字段见平台页 <https://everyinfra.com/alibaba1688-api?utm_source=github&utm_medium=example_repo&utm_campaign=alibaba1688-api>
+1688 有 4 个能力：关键词搜索、商品详情、平台内商品图搜、评价。每个能力的参数和返回字段见平台页 <https://everyinfra.com/alibaba1688-api?utm_source=github&utm_medium=example_repo&utm_campaign=alibaba1688-api&utm_content=zh_faq>
 
 ### 实测记录
 
